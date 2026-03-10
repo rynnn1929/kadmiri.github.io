@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Kadmiri Dwiyanti Agustin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap');
+
+        :root {
+            --ocean-blue: #0077be;
+            --deep-sea: #005f8d;
+            --sand: #f4e4bc;
+            --seafoam: #a2d5c6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f0f8ff;
+            color: #2c3e50;
+        }
+
+        .ocean-gradient {
+            background: linear-gradient(180deg, #0077be 0%, #a2d5c6 100%);
+        }
+
+        .wave-container {
+            position: relative;
+            height: 150px;
+            width: 100%;
+            background: #a2d5c6;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V46.29C80.7,53.53,164.12,65,244.83,67.52,271.13,68.33,296.2,61.1,321.39,56.44Z" fill="%23f0f8ff"/></svg>');
+            background-size: 50% 100%;
+            animation: wave-move 15s linear infinite;
+        }
+
+        @keyframes wave-move {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--ocean-blue);
+            border-radius: 2px;
+        }
+
+        /* Skill Bar Styles */
+        .skill-container {
+            margin-bottom: 1.5rem;
+        }
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        .skill-bar-bg {
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0077be, #a2d5c6);
+            border-radius: 5px;
+            transition: width 1.5s cubic-bezier(0.1, 0.42, 0.41, 1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav class="fixed w-full z-50 bg-white/70 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-cyan-700" style="font-family: 'Pacifico', cursive;">Kadmiri</a>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#home" class="hover:text-cyan-600 transition">Beranda</a>
+                <a href="#about" class="hover:text-cyan-600 transition">Tentang</a>
+                <a href="#skills" class="hover:text-cyan-600 transition">Keahlian</a>
+                <a href="#education" class="hover:text-cyan-600 transition">Pendidikan</a>
+                <a href="#contact" class="hover:text-cyan-600 transition">Kontak</a>
+            </div>
+            <button class="md:hidden text-2xl" id="menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20 ocean-gradient text-white">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h2 class="text-xl md:text-2xl mb-2 font-light">Halo, Saya</h2>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Kadmiri Dwiyanti Agustin</h1>
+                <p class="text-lg opacity-90 mb-8 max-w-lg leading-relaxed">
+                    Lulusan SMK yang bersemangat dalam desain grafis dan editing video, siap memberikan kontribusi kreatif terbaik melalui dedikasi tinggi.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#about" class="bg-white text-cyan-700 px-8 py-3 rounded-full font-semibold hover:bg-cyan-50 transition shadow-lg">Kenali Saya</a>
+                    <a href="#contact" class="bg-cyan-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-cyan-700 transition shadow-lg">Hubungi Saya</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-8 border-white/30 overflow-hidden floating shadow-2xl bg-white">
+                        <img src="https://simangu.smksalirsyad-hgl.sch.id/apimangu/uploads/siswa/232410020/1770601443_24ed454f.png" alt="Foto Kadmiri Dwiyanti Agustin" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Effect -->
+    <div class="wave-container">
+        <div class="wave"></div>
+    </div>
+
+    <!-- Tentang Saya -->
+    <section id="about" class="py-20 bg-[#f0f8ff]">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=600" alt="Pantai" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="section-title text-3xl font-bold text-cyan-800">Tentang Diri Saya</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Saya adalah Kadmiri Dwiyanti Agustin, seseorang yang memiliki ketertarikan mendalam dalam dunia desain dan kreatif. Sebagai lulusan SMK, saya terus berupaya mengasah potensi diri dalam mengolah visual dan video. Seperti lautan yang luas, saya percaya bahwa ilmu pengetahuan tidak ada habisnya untuk dijelajahi.
+                    </p>
+                    <div class="mt-8 space-y-4">
+                        <div class="glass-card p-5 border-l-4 border-cyan-500 shadow-sm">
+                            <h4 class="font-bold text-cyan-700 flex items-center gap-2">
+                                <i class="fas fa-map-marker-alt"></i> Lokasi
+                            </h4>
+                            <p class="text-sm text-gray-700 mt-1">
+                                Desa Mangun Jaya, Kec. Anjatan, Kab. Indramayu, Jawa Barat
+                            </p>
+                        </div>
+                        <div class="glass-card p-5 border-l-4 border-cyan-500 shadow-sm">
+                            <h4 class="font-bold text-cyan-700 flex items-center gap-2">
+                                <i class="fas fa-envelope"></i> Email
+                            </h4>
+                            <p class="text-sm text-gray-700 mt-1">kadmiri7112@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="skills" class="py-20 bg-cyan-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl font-bold text-cyan-800">Keahlian & Kompetensi</h2>
+            </div>
+            
+            <!-- Soft Skills -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-4xl mx-auto">
+                <div class="glass-card p-8 text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-16 h-16 bg-cyan-100 text-cyan-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-inner">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Kreativitas Visual</h3>
+                    <p class="text-gray-600 text-sm">Mampu menerjemahkan ide ke dalam bentuk desain grafis yang menarik dan komunikatif.</p>
+                </div>
+                <div class="glass-card p-8 text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-16 h-16 bg-cyan-100 text-cyan-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-inner">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Video Editing</h3>
+                    <p class="text-gray-600 text-sm">Terampil dalam merangkai potongan video menjadi sebuah cerita yang dinamis dan bermakna.</p>
+                </div>
+            </div>
+
+            <!-- Software Skills -->
+            <div class="max-w-4xl mx-auto glass-card p-8 md:p-12">
+                <h3 class="text-2xl font-bold text-cyan-800 mb-10 text-center"><i class="fas fa-laptop-code mr-2"></i>Software Proficiency</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+                    <!-- Column 1 -->
+                    <div>
+                        <div class="skill-container">
+                            <div class="skill-header"><span>Canva</span><span>94%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 94%;"></div></div>
+                        </div>
+                        <div class="skill-container">
+                            <div class="skill-header"><span>CorelDRAW</span><span>92%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 92%;"></div></div>
+                        </div>
+                        <div class="skill-container">
+                            <div class="skill-header"><span>CapCut</span><span>89%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 89%;"></div></div>
+                        </div>
+                        <div class="skill-container">
+                            <div class="skill-header"><span>Adobe Illustrator</span><span>78%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 78%;"></div></div>
+                        </div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div>
+                        <div class="skill-container">
+                            <div class="skill-header"><span>Microsoft Word</span><span>78%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 78%;"></div></div>
+                        </div>
+                        <div class="skill-container">
+                            <div class="skill-header"><span>Adobe Photoshop</span><span>74%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 74%;"></div></div>
+                        </div>
+                        <div class="skill-container">
+                            <div class="skill-header"><span>Microsoft Excel</span><span>73%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 73%;"></div></div>
+                        </div>
+                        <div class="skill-container">
+                            <div class="skill-header"><span>Adobe After Effects</span><span>67%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 67%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pendidikan -->
+    <section id="education" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl font-bold text-cyan-800">Riwayat Pendidikan</h2>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="relative border-l-4 border-cyan-200 ml-4 md:ml-0 space-y-12">
+                    <!-- SMK -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-3 top-0 w-5 h-5 bg-cyan-500 rounded-full border-4 border-white"></div>
+                        <div class="glass-card p-6 shadow-sm hover:shadow-md transition">
+                            <span class="text-cyan-600 font-bold text-sm italic">2023 - 2026</span>
+                            <h3 class="text-xl font-bold text-cyan-800 mt-1">SMK Al-Irsyad Al-Islamiyyah Haurgeulis</h3>
+                            <p class="text-gray-600 mt-2 text-sm">Fokus pada pengembangan keahlian desain grafis, multimedia, dan profesionalisme kerja.</p>
+                        </div>
+                    </div>
+                    <!-- MTs -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-3 top-0 w-5 h-5 bg-cyan-400 rounded-full border-4 border-white"></div>
+                        <div class="glass-card p-6 shadow-sm hover:shadow-md transition">
+                            <span class="text-cyan-600 font-bold text-sm italic">2020 - 2023</span>
+                            <h3 class="text-xl font-bold text-cyan-800 mt-1">MTs Negeri 5 Indramayu</h3>
+                            <p class="text-gray-600 mt-2 text-sm">Menyelesaikan pendidikan tingkat menengah pertama dengan aktif dalam kegiatan akademik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hubungi Saya -->
+    <section id="contact" class="py-20 bg-[#f0f8ff]">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="section-title text-3xl font-bold text-cyan-800">Hubungi Saya</h2>
+            <p class="text-gray-600 mb-12">Mari terhubung dan berkolaborasi untuk proyek kreatif selanjutnya.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/6287826026635" target="_blank" class="glass-card p-8 flex flex-col items-center hover:bg-green-50 transition border-b-4 border-green-500 shadow-sm">
+                    <div class="text-4xl text-green-500 mb-4"><i class="fab fa-whatsapp"></i></div>
+                    <h3 class="font-bold text-lg">WhatsApp</h3>
+                    <p class="text-gray-600">087826026635</p>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="https://instagram.com/RittocaCheeseMoochie" target="_blank" class="glass-card p-8 flex flex-col items-center hover:bg-pink-50 transition border-b-4 border-pink-500 shadow-sm">
+                    <div class="text-4xl text-pink-500 mb-4"><i class="fab fa-instagram"></i></div>
+                    <h3 class="font-bold text-lg">Instagram</h3>
+                    <p class="text-gray-600">@RittocaCheeseMoochie</p>
+                </a>
+                
+                <!-- Email -->
+                <a href="mailto:kadmiri7112@gmail.com" class="glass-card p-8 flex flex-col items-center hover:bg-cyan-50 transition border-b-4 border-cyan-500 shadow-sm">
+                    <div class="text-4xl text-cyan-500 mb-4"><i class="fas fa-envelope"></i></div>
+                    <h3 class="font-bold text-lg">Email</h3>
+                    <p class="text-gray-600">kadmiri7112@gmail.com</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cyan-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-2" style="font-family: 'Pacifico', cursive;">Kadmiri D.A.</h2>
+            <p class="mb-4 opacity-75 text-sm">Desa Mangun Jaya, Kec. Anjatan, Kab. Indramayu</p>
+            
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="https://wa.me/6287826026635" target="_blank" class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-green-500 transition text-xl shadow-lg"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com/RittocaCheeseMoochie" target="_blank" class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-pink-500 transition text-xl shadow-lg"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:kadmiri7112@gmail.com" class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center hover:bg-cyan-500 transition text-xl shadow-lg"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="text-xs opacity-50">&copy; 2024 Kadmiri Dwiyanti Agustin. Portfolio Kejuruan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Effect for Navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md');
+                navbar.classList.remove('bg-white/70');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md');
+                navbar.classList.add('bg-white/70');
+            }
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            const menu = document.querySelector('.hidden.md\\:flex');
+            const isHidden = menu.classList.contains('hidden');
+            
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex', 'flex-col', 'absolute', 'top-16', 'left-0', 'w-full', 'bg-white', 'p-6', 'shadow-lg');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex', 'flex-col', 'absolute', 'top-16', 'left-0', 'w-full', 'bg-white', 'p-6', 'shadow-lg');
+            }
+        });
+    </script>
+</body>
+  </html>
